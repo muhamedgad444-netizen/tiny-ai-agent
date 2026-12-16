@@ -1,0 +1,7 @@
+.env
+agent.db
+eval.db
+__pycache__/
+.venv/
+node_modules/
+dist/

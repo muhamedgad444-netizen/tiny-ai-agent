@@ -1,0 +1,288 @@
+@import "tailwindcss";
+
+/* ============================================================================
+   True low-blue-light eye-comfort palettes
+   Default (warm): Warm Paper / Sepia — soft cream, zero harsh glare
+   Night (night):  Warm Night Comfort — warm dark espresso, zero cold blue
+   ============================================================================ */
+
+:root,
+[data-theme="warm"] {
+  color-scheme: light;
+  --bg-outer: #eae2d3;
+  --bg-app: #f6f1e7;
+  --bg-panel: #efe8da;
+  --bg-card: #fcf9f2;
+  --bg-card-hover: #f3ecde;
+  --bg-input: #fcf9f2;
+  --border: #d9cebc;
+  --border-strong: #bfb19a;
+
+  --text-primary: #2a241e;
+  --text-secondary: #5a5044;
+  --text-muted: #766a5b;
+
+  --accent: #2f6f62;
+  --accent-hover: #245a4f;
+  --accent-text: #faf7f2;
+
+  --bubble-agent-bg: #fcf9f2;
+  --bubble-agent-border: #d9cebc;
+
+  --ok-text: #226b52;
+  --warn-bg: #f6e7c8;
+  --warn-border: #cfa04e;
+  --warn-text: #734b0e;
+
+  --err-bg: #f8e2e0;
+  --err-border: #d4837c;
+  --err-text: #8c2a22;
+
+  --scroll-track: #e8e0d0;
+  --scroll-thumb: #c5b8a3;
+  --scroll-thumb-hover: #aa9b83;
+}
+
+[data-theme="night"] {
+  color-scheme: dark;
+  --bg-outer: #161411;
+  --bg-app: #1f1c18;
+  --bg-panel: #27231e;
+  --bg-card: #302b24;
+  --bg-card-hover: #3b352c;
+  --bg-input: #2a251f;
+  --border: #473f35;
+  --border-strong: #5f5548;
+
+  --text-primary: #f2ebe0;
+  --text-secondary: #cfc5b5;
+  --text-muted: #aba08e;
+
+  --accent: #3d8273;
+  --accent-hover: #499685;
+  --accent-text: #faf7f2;
+
+  --bubble-agent-bg: #302b24;
+  --bubble-agent-border: #473f35;
+
+  --ok-text: #7dd3b0;
+  --warn-bg: rgba(217, 155, 58, 0.18);
+  --warn-border: rgba(217, 155, 58, 0.5);
+  --warn-text: #f5d393;
+
+  --err-bg: rgba(214, 96, 90, 0.18);
+  --err-border: rgba(214, 96, 90, 0.48);
+  --err-text: #f5b3ae;
+
+  --scroll-track: #1b1814;
+  --scroll-thumb: #4a4237;
+  --scroll-thumb-hover: #62584a;
+}
+
+@layer base {
+  html {
+    font-size: 18px;
+  }
+
+  body {
+    background-color: var(--bg-outer);
+    color: var(--text-primary);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    transition: background-color 180ms ease, color 180ms ease;
+  }
+
+  button,
+  input {
+    font-family: inherit;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--scroll-thumb) var(--scroll-track);
+  }
+
+  *::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  *::-webkit-scrollbar-track {
+    background: var(--scroll-track);
+  }
+
+  *::-webkit-scrollbar-thumb {
+    background-color: var(--scroll-thumb);
+    border-radius: 9999px;
+    border: 2px solid var(--scroll-track);
+  }
+
+  *::-webkit-scrollbar-thumb:hover {
+    background-color: var(--scroll-thumb-hover);
+  }
+}
+
+/* ============================================================================
+   Reusable surface, text, and button helpers
+   ============================================================================ */
+
+.app-frame {
+  background-color: var(--bg-app);
+  color: var(--text-primary);
+  border-color: var(--border);
+  box-shadow: 0 0 40px rgba(0, 0, 0, 0.08);
+}
+
+.panel {
+  background-color: var(--bg-panel);
+  border-color: var(--border);
+}
+
+.card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border);
+}
+
+.card-interactive {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border);
+  transition: background-color 150ms ease, border-color 150ms ease, transform 120ms ease;
+}
+
+.card-interactive:hover {
+  background-color: var(--bg-card-hover);
+  border-color: var(--accent);
+}
+
+.text-secondary {
+  color: var(--text-secondary);
+}
+
+.text-muted {
+  color: var(--text-muted);
+}
+
+.chat-input {
+  background-color: var(--bg-input);
+  color: var(--text-primary);
+  border: 1px solid var(--border);
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.chat-input::placeholder {
+  color: var(--text-muted);
+}
+
+.chat-input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 22%, transparent);
+}
+
+.bubble-user {
+  background-color: var(--accent);
+  color: var(--accent-text);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+.bubble-agent {
+  background-color: var(--bubble-agent-bg);
+  color: var(--text-primary);
+  border: 1px solid var(--bubble-agent-border);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+.bubble-error {
+  background-color: var(--err-bg);
+  color: var(--err-text);
+  border: 1px solid var(--err-border);
+}
+
+.btn-primary {
+  background-color: var(--accent);
+  color: var(--accent-text);
+  transition: background-color 150ms ease, opacity 150ms ease;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background-color: var(--accent-hover);
+}
+
+.btn-secondary {
+  background-color: var(--bg-card);
+  color: var(--text-primary);
+  border: 1px solid var(--border);
+  transition: background-color 150ms ease, border-color 150ms ease;
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background-color: var(--bg-card-hover);
+  border-color: var(--border-strong);
+}
+
+.btn-danger-ghost {
+  color: var(--err-text);
+  transition: background-color 150ms ease;
+}
+
+.btn-danger-ghost:hover {
+  background-color: var(--err-bg);
+}
+
+.trace-pill {
+  background-color: var(--warn-bg);
+  border: 1px solid var(--warn-border);
+  color: var(--warn-text);
+  transition: filter 150ms ease;
+}
+
+.trace-pill:hover {
+  filter: brightness(0.96);
+}
+
+.trace-limit-badge {
+  background-color: var(--err-bg);
+  border: 1px solid var(--err-border);
+  color: var(--err-text);
+}
+
+.trace-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border);
+}
+
+.trace-tool-name {
+  background-color: color-mix(in srgb, var(--accent) 16%, transparent);
+  color: var(--text-primary);
+  border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+}
+
+.trace-ok {
+  color: var(--ok-text);
+}
+
+.trace-err {
+  color: var(--err-text);
+}
+
+.banner-error {
+  background-color: var(--err-bg);
+  border-bottom: 1px solid var(--err-border);
+  color: var(--err-text);
+}
+
+.banner-alarm {
+  background-color: var(--warn-bg);
+  border-bottom: 1px solid var(--warn-border);
+  color: var(--warn-text);
+}
+
+.alarm-ringing-card {
+  background-color: var(--warn-bg);
+  border: 1px solid var(--warn-border);
+}
